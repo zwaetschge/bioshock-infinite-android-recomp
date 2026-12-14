@@ -20,6 +20,9 @@ Ein inoffizieller, zu 100 % sauberer (Clean-Room) Android-(`arm64-v8a`)-Recompil
 ## Hauptfunktionen
 
 - **Grafik (Direct3D 11 + DXGI → Vulkan)**: Eigene 32-Bit-Guest-COM-Bridge über DXVK Native 1.9.2b (`d3d11.floatControls = False`, `d3d11.invariantPosition = True`, persistenter `DXVK_STATE_CACHE_PATH`, 3D-Textur-Staging, 10 Context-Getter).
+- **Dynamisches Display & Seitenverhältnisse (4:3 / 16:10 / 31:27 / 16:9 / Ultrawide)**:
+  - Kein festes 16:9 — skaliert `Nativ / 1080p / 900p / 720p / 540p` dynamisch auf das gewählte Seitenverhältnis (`Auto (Gerät) | 4:3 | 16:10 | 16:9 | Strecken`) inkl. voller 4:3-, 3:2-, 16:10- und 16:9-Modus-Enumeration in DXGI/D3D9/Win32.
+  - Verzerrungsfreies zentriertes Letterbox/Pillarbox auf schwarzem Hintergrund bei abweichendem Display-Format (ausser `Strecken`) inkl. 1:1-Touch-Mapping auf die aktive Spielfläche.
 - **On-Demand-Vulkan-Treiber (kein gebündeltes Turnip)**:
   - Keine Mesa-Turnip-Binary in `jniLibs/` eingebettet.
   - **Qualcomm Adreno 6xx/7xx/8xx**: 1-Klick-Downloader/Updater im Launcher lädt das aktuelle `DD-Turnip-Emu` (SHA-256-geprüft) von [Droid-Deck/Drivers](https://github.com/Droid-Deck/Drivers).
@@ -44,7 +47,7 @@ Ein inoffizieller, zu 100 % sauberer (Clean-Room) Android-(`arm64-v8a`)-Recompil
 
 ## Schnellstart (Lazy-JIT-APK)
 
-1. `BioShockInfinite-Android-0.1.0-lazy.apk` auf einem `arm64-v8a`-Gerät (Android 10+) installieren.
+1. `BioShockInfinite-Android-0.1.1-lazy.apk` auf einem `arm64-v8a`-Gerät (Android 10+) installieren.
 2. Launcher öffnen und den PC-Ordner von *BioShock Infinite* (mit `Binaries/Win32/BioShockInfinite.exe`, `XGame/`, `Engine/`, optional `DLC/`) über **Ordner wählen** oder **ZIP wählen** importieren.
 3. *(Optional, Qualcomm Adreno 6xx/7xx/8xx)* Unter **Einstellungen → Vulkan-Treiber → DD-Turnip laden** den aktuellen Turnip-Treiber laden.
 4. **Spielen** antippen.
@@ -57,7 +60,7 @@ Ein inoffizieller, zu 100 % sauberer (Clean-Room) Android-(`arm64-v8a`)-Recompil
 
 ```bash
 ./build.sh --lazy
-# Ausgabe: out/BioShockInfinite-Android-0.1.0-lazy.apk + out/SHA256SUMS.txt
+# Ausgabe: out/BioShockInfinite-Android-0.1.1-lazy.apk + out/SHA256SUMS.txt
 ```
 
 ### 2. Self-Build AOT-APK (maximale CPU-Leistung)
@@ -67,7 +70,7 @@ Pfad zur eigenen, legal erworbenen PC-Installation von *BioShock Infinite* über
 ```bash
 ./build.sh "/pfad/zu/BioShock Infinite"
 # Kompiliert alle 6 Win32-Module per bsi-aot nach ARM64 und erzeugt:
-#   out/BioShockInfinite-Android-0.1.0-aot.apk + out/SHA256SUMS.txt
+#   out/BioShockInfinite-Android-0.1.1-aot.apk + out/SHA256SUMS.txt
 ```
 
 ---
